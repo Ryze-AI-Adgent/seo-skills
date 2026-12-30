@@ -59,7 +59,7 @@ TEXT_EXT = {
 UTM_MEDIUMS = {"readme", "skill", "plugin", "issue", "about", "org-profile", "registry", "release"}
 REPO_PLACEHOLDER = "{{REPO_NAME}}"
 NO_UTM_PREFIXES = ("https://connector.get-ryze.ai/mcp",)  # the MCP server address carries no labels
-NO_UTM_RE = re.compile(r"^(?:https?://)?connector\.get-ryze\.ai/mcp\b", re.I)
+NO_UTM_RE = re.compile(r"^https://connector\.get-ryze\.ai/mcp/?(?:[?#].*)?$", re.I)
 # Internal traces that must not reach a public repository; checked in every text file except this script.
 # In an SEO repository that really uses the paid DataForSEO call, pass --allow-dataforseo.
 TRACE_RE = re.compile(r"[A-Za-z]:\\(?:ClaudeProjects|Users)|D:\\|reviews\\|<!-- more-repos -->|marketplace rule|"
