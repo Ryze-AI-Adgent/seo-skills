@@ -58,6 +58,14 @@ FIXTURES = {
         '.expect': 'broken-relative-link\n',
         'connector/README.md': '# Ryze AI connector\n\n[Ryze AI](https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=fixture-repo&utm_content=connector_readme).\n\nBack to the [main README](../READ-ME.md).\n',
     },
+    'bad-connector-http-mcp': {
+        '.expect': 'ryze-https\n',
+        'connector/.mcp.json': '{\n  "mcpServers": {\n    "ryze": {\n      "type": "http",\n      "url": "http://connector.get-ryze.ai/mcp"\n    }\n  }\n}\n',
+    },
+    'bad-connector-mcp-suffix': {
+        '.expect': 'utm-missing\n',
+        'connector/.mcp.json': '{\n  "mcpServers": {\n    "ryze": {\n      "type": "http",\n      "url": "https://connector.get-ryze.ai/mcp.evil.example/"\n    }\n  }\n}\n',
+    },
     'bad-connector-version': {
         '.expect': 'version-mismatch\n',
         'connector/.claude-plugin/plugin.json': '{\n  "name": "ryze-connector",\n  "version": "0.9.0",\n  "description": "Adds the Ryze AI remote MCP server (https://connector.get-ryze.ai/mcp). Ask about your ad data without exports.",\n  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=fixture-repo&utm_content=connector_homepage"\n}\n',
